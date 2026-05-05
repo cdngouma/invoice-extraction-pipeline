@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments / Conda
+.venv/
+venv/
+env/
+ENV/
+.conda/
+conda-meta/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Build / packaging
+build/
+dist/
+*.egg-info/
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local data artifacts
+data/*
+
+# Optional: ignore large ground-truth raw exports if they are source data
+data/ground_truth/raw_csv/
+
+# Model / cache folders
+.cache/
+.huggingface/
+ollama_logs/
+
+# Mac / Windows temp files
+*.tmp
+*.temp
