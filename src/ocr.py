@@ -62,12 +62,3 @@ def run_ocr_batch(file_paths: list[str], output_path: str | None = None) -> list
                     json.dump(out, f, indent=4, ensure_ascii=False)
     
     return outputs
-
-if __name__ == "__main__":
-    dev_path = Path("../data/splits/dev.txt")
-    
-    if dev_path.exists():
-        img_paths = dev_path.read_text(encoding="utf-8").splitlines()
-        run_ocr_batch(img_paths, output_path="../data/ocr_outputs/")
-    else:
-        print(f"Split file not found: {dev_path}")

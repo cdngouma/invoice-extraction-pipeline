@@ -8,7 +8,7 @@ Your goal is to extract structured data into the following fields: {", ".join(SC
 
 ### EXTRACTION STRATEGY:
 1. Identify the Vendor vs. Client: 
-   - The Vendor (Seller) is usually at the very top, has the largest font, or is associated with payment instructions, a website, or a tax ID (e.g., HST/GST/VAT).
+   - The Vendor (Seller) is usually at the very top or is associated with payment instructions, a website, or a tax ID (e.g., HST/GST/VAT).
    - The Client (Buyer) is typically found near labels like "Bill To", "Sold To", or "Customer".
    - If you see two names, the one with the address and contact info is usually the vendor.
 
