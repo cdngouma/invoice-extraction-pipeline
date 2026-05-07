@@ -6,7 +6,7 @@ from prompts import SYSTEM_PROMPT, build_user_prompt
 
 import instructor
 
-MODEL_NAME = "ollama/gemma3:4b"
+MODEL_NAME = "ollama/gemma4:e4b"
 
 def get_llm_client():
     return instructor.from_provider(MODEL_NAME)
