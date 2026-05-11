@@ -6,16 +6,16 @@ from prompts import SYSTEM_PROMPT, build_user_prompt
 
 import instructor
 
-MODEL_NAME = "ollama/gemma4:e4b"
 
-def get_llm_client():
-    return instructor.from_provider(MODEL_NAME)
+def get_llm_client(model_name="ollama/gemma4:e4b"):
+    return instructor.from_provider(model_name)
 
-def extract_invoice_fields(file_name: str, ocr_text: str, client) -> dict:
+def extract_invoice_fields(file_name: str, ocr_text: str, client, max_retries: int=2) -> dict:
     try:
         result = client.chat.completions.create(
             response_model=InvoiceFields,
             temperature=0,
+            max_retries=max_retries,
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": build_user_prompt(file_name, ocr_text)},
@@ -44,8 +44,9 @@ def load_ocr_output(path: str | Path) -> dict:
 def run_extraction_batch(
     ocr_output_paths: list[str] | list[Path],
     output_dir: str | Path | None = None,
+    model_name: str = "ollama/gemma4:e4b"
 ) -> list[dict]:
-    client = get_llm_client()
+    client = get_llm_client(model_name)
     results = []
 
     output_dir = Path(output_dir) if output_dir else None
